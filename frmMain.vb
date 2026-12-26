@@ -2209,7 +2209,7 @@ Public Class FrmMain
         ' Treat all boosters and implants as T1
         SQL = "UPDATE ALL_BLUEPRINTS SET TECH_LEVEL = 1, ITEM_TYPE = 1 WHERE ITEM_CATEGORY_ID = 20"
         Execute_SQLiteSQL(SQL, SDEDB.DBRef)
-        SQL = "UPDATE ALL_BLUEPRINTS SET TECH_LEVEL = 2, ITEM_TYPE = 2 WHERE BLUEPRINT_NAME LIKE 'Polarized%'"
+        SQL = "UPDATE ALL_BLUEPRINTS SET TECH_LEVEL = 1, ITEM_TYPE = 2 WHERE BLUEPRINT_NAME LIKE 'Polarized%'"
         Execute_SQLiteSQL(SQL, SDEDB.DBRef)
         ' Anything not updated yet should be a 0
         SQL = "UPDATE ALL_BLUEPRINTS SET TECH_LEVEL = 1, ITEM_TYPE = 1 WHERE TECH_LEVEL = 0"
@@ -8332,8 +8332,8 @@ Public Class FrmMain
         Dim SQL As String
 
         SQL = "CREATE TABLE MARKET_ORDERS_UPDATE_CACHE ("
-        SQL &= "TYPE_ID INTEGER NOT NULL,"
-        SQL &= "REGION_ID INTEGER NOT NULL,"
+        SQL &= "TYPE_ID INTEGER,"
+        SQL &= "REGION_ID INTEGER,"
         SQL &= "CACHE_DATE VARCHAR(23)"
         SQL &= ")"
 
